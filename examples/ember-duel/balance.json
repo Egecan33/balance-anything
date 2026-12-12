@@ -1,0 +1,71 @@
+{
+  "title": "Ember Duel",
+  "game": "game.py",
+  "seed": 7,
+  "params": {
+    "second_player_cards": 1,
+    "second_player_hp": 3
+  },
+  "scenarios": {
+    "mirror": {
+      "agents": [
+        "expert",
+        "expert"
+      ],
+      "games": 3000,
+      "loadouts": "mirror",
+      "note": "same deck on both sides, so only the seat differs"
+    },
+    "skill": {
+      "agents": [
+        "expert",
+        "novice"
+      ],
+      "games": 1000,
+      "loadouts": "mirror",
+      "swap_seats": true,
+      "note": "does playing well pay off"
+    }
+  },
+  "meta": {
+    "agent": "expert",
+    "games_per_pair": 400
+  },
+  "bands": {
+    "mirror.seat0.win_rate": [
+      0.47,
+      0.53
+    ],
+    "mirror.rounds.mean": [
+      7,
+      11
+    ],
+    "skill.agent.expert.win_rate": [
+      0.6,
+      0.85
+    ],
+    "meta.dead_options": [
+      0,
+      0
+    ],
+    "meta.top_share": [
+      null,
+      0.45
+    ]
+  },
+  "tune": {
+    "budget": 24,
+    "params": {
+      "second_player_cards": {
+        "min": 0,
+        "max": 2,
+        "type": "int"
+      },
+      "second_player_hp": {
+        "min": 0,
+        "max": 8,
+        "type": "int"
+      }
+    }
+  }
+}

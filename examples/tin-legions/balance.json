@@ -1,0 +1,91 @@
+{
+  "title": "Tin Legions",
+  "game": "game.py",
+  "seed": 7,
+  "params": {
+    "swarmling_cost": 7,
+    "shieldbearer_cost": 23,
+    "longbow_cost": 14,
+    "cannon_cost": 20,
+    "flamer_cost": 27,
+    "lancer_cost": 19,
+    "longbow_damage": 12,
+    "cannon_cooldown": 9,
+    "shieldbearer_armor": 2,
+    "longbow_hp": 25
+  },
+  "scenarios": {},
+  "meta": {
+    "agent": "random",
+    "games_per_pair": 300
+  },
+  "bands": {
+    "meta.min_viability": [
+      0.47,
+      null
+    ],
+    "meta.top_share": [
+      null,
+      0.45
+    ],
+    "meta.dead_options": [
+      0,
+      0
+    ]
+  },
+  "tune": {
+    "budget": 200,
+    "params": {
+      "swarmling_cost": {
+        "min": 3,
+        "max": 8,
+        "type": "int"
+      },
+      "shieldbearer_cost": {
+        "min": 12,
+        "max": 32,
+        "type": "int"
+      },
+      "longbow_cost": {
+        "min": 8,
+        "max": 22,
+        "type": "int"
+      },
+      "cannon_cost": {
+        "min": 20,
+        "max": 54,
+        "type": "int"
+      },
+      "flamer_cost": {
+        "min": 13,
+        "max": 35,
+        "type": "int"
+      },
+      "lancer_cost": {
+        "min": 9,
+        "max": 25,
+        "type": "int"
+      },
+      "longbow_damage": {
+        "min": 6,
+        "max": 16,
+        "type": "int"
+      },
+      "cannon_cooldown": {
+        "min": 4,
+        "max": 9,
+        "type": "int"
+      },
+      "shieldbearer_armor": {
+        "min": 0,
+        "max": 4,
+        "type": "int"
+      },
+      "longbow_hp": {
+        "min": 16,
+        "max": 40,
+        "type": "int"
+      }
+    }
+  }
+}

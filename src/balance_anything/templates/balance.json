@@ -1,0 +1,54 @@
+{
+  "title": "Dice Duel",
+  "game": "game.py",
+  "seed": 7,
+  "params": {},
+  "scenarios": {
+    "mirror": {
+      "agents": [
+        "expert",
+        "expert"
+      ],
+      "games": 4000,
+      "note": "equal players, so only the seat differs"
+    },
+    "skill": {
+      "agents": [
+        "expert",
+        "random"
+      ],
+      "games": 1000,
+      "swap_seats": true,
+      "note": "does choosing well beat choosing blindly"
+    }
+  },
+  "bands": {
+    "mirror.seat0.win_rate": [
+      0.47,
+      0.53
+    ],
+    "skill.agent.expert.win_rate": [
+      0.65,
+      0.95
+    ],
+    "mirror.length.mean": [
+      6,
+      16
+    ]
+  },
+  "tune": {
+    "budget": 16,
+    "params": {
+      "catch_up": {
+        "min": 0,
+        "max": 6,
+        "type": "int"
+      },
+      "start_hp": {
+        "min": 10,
+        "max": 24,
+        "type": "int"
+      }
+    }
+  }
+}
