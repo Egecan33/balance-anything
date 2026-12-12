@@ -17,7 +17,7 @@ from balance_anything.tune import tune
 from balance_anything.verify import verify
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = ["ember-duel", "lantern-descent", "tin-legions"]
+EXAMPLES = ["ember-duel", "lantern-descent", "tin-legions", "pig"]
 
 
 @pytest.fixture
@@ -335,3 +335,17 @@ def test_example_runs_and_reports(name):
         res = evaluate(cfg, runner, scale=0.05)
     assert res["metrics"] and all(math.isfinite(m["value"]) for m in res["metrics"].values())
     assert {r["status"] for r in check_bands(res["metrics"], cfg["bands"])} <= {"pass", "edge", "fail"}
+
+
+def test_simulation_agrees_with_the_exact_answer():
+    """Pig is small enough to solve: the measured interval has to contain the true win rate."""
+    scope = {"__name__": "exact"}
+    exec((ROOT / "examples/pig/exact.py").read_text(encoding="utf-8"), scope)
+    cfg = load(ROOT / "examples" / "pig")
+    with Runner(1) as runner:
+        for params in ({"second_player_start": 0}, cfg["params"], {"second_player_start": 11}):
+            m = evaluate(cfg, runner, params, scale=0.5)["metrics"]["mirror.seat0.win_rate"]
+            truth = scope["exact"](params)
+            assert m["lo"] <= truth <= m["hi"], (params, truth, m)
+    # With a target of 1 any roll but a 1 wins on the spot: p = 5/6 + 1/6 * (1 - p), so p = 6/7.
+    assert abs(scope["first_player_win_rate"](target=1) - 6 / 7) < 1e-12

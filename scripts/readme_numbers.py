@@ -20,7 +20,7 @@ from balance_anything.config import load  # noqa: E402
 from balance_anything.report import band_text, fmt  # noqa: E402
 from balance_anything.sim import Runner, load_game_class  # noqa: E402
 
-EXAMPLES = ["ember-duel", "lantern-descent", "tin-legions"]
+EXAMPLES = ["ember-duel", "lantern-descent", "tin-legions", "pig"]
 ICON = {"pass": "✅", "edge": "🟡", "fail": "❌", "missing": "❔"}
 
 
@@ -40,6 +40,14 @@ def table(name: str, runner: Runner) -> str:
     changed = ", ".join(f"`{k}` {shipped[k]} → {v}" for k, v in cfg["params"].items() if shipped[k] != v)
     lines.append("")
     lines.append(f"{games:,} matches per run, seed {cfg['seed']}. Numbers the tuner moved: {changed}.")
+    solver = ROOT / "examples" / name / "exact.py"
+    if solver.exists():  # a game small enough to solve: print the true value next to the measured one
+        scope: dict = {"__name__": "exact"}
+        exec(compile(solver.read_text(encoding="utf-8"), str(solver), "exec"), scope)
+        exact = scope["exact"]
+        lines.append("")
+        lines.append(f"Exact `{scope['METRIC']}` by dynamic programming, no sampling: "
+                     f"{100 * exact(shipped):.2f}% first draft, {100 * exact(cfg['params']):.2f}% after.")
     return "\n".join(lines)
 
 

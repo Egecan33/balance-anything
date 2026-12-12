@@ -24,7 +24,7 @@ jobs:
       - run: pytest -q
       - name: Balance tests on the shipped examples
         run: |
-          for game in ember-duel lantern-descent tin-legions; do
+          for game in ember-duel lantern-descent tin-legions pig; do
             ba verify examples/$game
             ba check examples/$game
           done

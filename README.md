@@ -13,7 +13,7 @@ Band tests fail the build when balance drifts, and a tuner finds the numbers tha
 [![License: MIT](https://img.shields.io/badge/license-MIT-4B5E64)](LICENSE)
 [![Live reports](https://img.shields.io/badge/see-live%20reports-D97706)](https://egecan33.github.io/balance-anything/)
 
-[Quick start](#quick-start) · [Use it from your coding agent](#use-it-from-your-coding-agent) · [Examples](#three-games-three-questions) · [How it works](#how-it-works) · [Balance tests in CI](#balance-tests-in-ci)
+[Quick start](#quick-start) · [Use it from your coding agent](#use-it-from-your-coding-agent) · [Examples](#four-games-four-questions) · [How it works](#how-it-works) · [Balance tests in CI](#balance-tests-in-ci)
 
 <a href="https://egecan33.github.io/balance-anything/reports/ember-duel.html"><img src="assets/report.png" alt="Balance report for a card game: every band passes, a matchup heat map, and the share of each deck at equilibrium" width="820"></a>
 
@@ -98,7 +98,7 @@ the model is sound, agrees the bands with you, measures, and proposes changes
 with the numbers behind them. The skill is one short file:
 [`SKILL.md`](src/balance_anything/skill/SKILL.md).
 
-## Three games, three questions
+## Four games, four questions
 
 Every table below is written by [`scripts/readme_numbers.py`](scripts/readme_numbers.py)
 from a fresh run, and CI fails if the README and the run disagree. "First
@@ -152,6 +152,25 @@ after the pick, so the roster is the whole game. · [Live report](https://egecan
 
 4,500 matches per run, seed 7. Numbers the tuner moved: `swarmling_cost` 5 → 7, `shieldbearer_cost` 20 → 23, `cannon_cost` 34 → 20, `flamer_cost` 22 → 27, `lancer_cost` 16 → 19, `longbow_damage` 9 → 12, `cannon_cooldown` 8 → 9, `shieldbearer_armor` 3 → 2, `longbow_hp` 22 → 25.
 <!-- /numbers:tin-legions -->
+
+### A classic dice game: does the measurement match the exact answer?
+
+[`examples/pig`](examples/pig) is Pig with its real rules: roll as often as
+you dare, a 1 wipes the turn, first to 100. Both players hold at 20, so only
+the seat differs. The game is small enough to solve, and
+[`exact.py`](examples/pig/exact.py) computes the true first-player win rate
+for comparison. · [Live report](https://egecan33.github.io/balance-anything/reports/pig.html)
+
+<!-- numbers:pig -->
+| Metric | Band | First draft | After `ba tune` |
+| --- | --- | --- | --- |
+| `mirror.seat0.win_rate` | 49.0% – 51.0% | ❌ 53.3% | ✅ 50.2% |
+| `mirror.turns.mean` | 15 – 25 | ✅ 19.86 | ✅ 19.46 |
+
+40,000 matches per run, seed 7. Numbers the tuner moved: `second_player_start` 0 → 6.
+
+Exact `mirror.seat0.win_rate` by dynamic programming, no sampling: 53.47% first draft, 50.29% after.
+<!-- /numbers:pig -->
 
 ## How it works
 
@@ -241,10 +260,11 @@ class MyGame(Game):
     def metrics(self, state): ...                 # extra numbers to record at the end
 ```
 
-The three shipped games are under 170 lines each and make good
+The four shipped games are under 170 lines each and make good
 starting points: [card game](examples/ember-duel/game.py),
 [roguelite](examples/lantern-descent/game.py),
-[auto-battler](examples/tin-legions/game.py).
+[auto-battler](examples/tin-legions/game.py),
+[dice game](examples/pig/game.py).
 
 ## Roadmap
 

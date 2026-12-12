@@ -11,4 +11,4 @@ First release.
 - Meta analysis: matchup matrix, exact Nash mixture, dead options, bootstrap ranges.
 - Static HTML report.
 - Coding-agent skill and `AGENTS.md` block.
-- Three example games: a card game, a roguelite and an auto-battler.
+- Four example games: a card game, a roguelite, an auto-battler and the classic dice game Pig, whose exact solution checks the simulation.

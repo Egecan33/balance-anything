@@ -1,0 +1,42 @@
+{
+  "title": "Pig",
+  "game": "game.py",
+  "seed": 7,
+  "params": {
+    "second_player_start": 6
+  },
+  "scenarios": {
+    "mirror": {
+      "agents": [
+        "strategy:plan",
+        "strategy:plan"
+      ],
+      "games": 40000,
+      "loadouts": [
+        "hold_20",
+        "hold_20"
+      ],
+      "note": "both hold at 20, so only the seat differs"
+    }
+  },
+  "bands": {
+    "mirror.seat0.win_rate": [
+      0.49,
+      0.51
+    ],
+    "mirror.turns.mean": [
+      15,
+      25
+    ]
+  },
+  "tune": {
+    "budget": 12,
+    "params": {
+      "second_player_start": {
+        "min": 0,
+        "max": 12,
+        "type": "int"
+      }
+    }
+  }
+}
