@@ -274,6 +274,15 @@ starting points: [card game](examples/ember-duel/game.py),
 - Bayesian optimisation as a second tuner
 - Adapters that read rules straight from Unity ScriptableObjects and Godot resources
 
+## Sibling projects
+
+[Puzzle-Anything](https://github.com/Egecan33/puzzle-anything) does the same
+job for puzzle levels: it proves each one solvable, measures its difficulty
+and orders a pack on a curve.
+[Migrate-Anything](https://github.com/Egecan33/migrate-anything) does it for
+ports and rewrites: it records what the old code does and fails the build when
+the new code differs.
+
 ## Contributing
 
 New example games are the most useful contribution: a genre that is not here
