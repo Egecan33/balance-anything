@@ -224,6 +224,26 @@ what has been run and checked is in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 boss unbeatable for average players now fails the same way a broken unit test
 does.
 
+If the project already runs pytest, the bands can run there instead. The
+plugin comes with the package and does nothing until you pass `--balance`:
+
+```bash
+pytest --balance balance/
+```
+
+Each `balance.json` becomes a test file with a `verify` test for the model
+checks and one test per band, named after its metric:
+
+```text
+balance/balance.json::verify PASSED
+balance/balance.json::mirror.seat0.win_rate FAILED
+balance/balance.json::skill.agent.expert.win_rate PASSED
+```
+
+A failing band reports the measured value, its 95% interval and the band.
+`-k` picks bands by name, and `--balance-strict` fails `edge` verdicts too.
+The matches are played once per project.
+
 ## Commands
 
 | Command | What it does |
@@ -270,7 +290,6 @@ starting points: [card game](examples/ember-duel/game.py),
 
 - Level-curve and economy templates (idle, puzzle and hyper-casual progressions)
 - Meta analysis for three or more players and for team formats
-- A `pytest` plugin, so bands read as ordinary test cases
 - Bayesian optimisation as a second tuner
 - Adapters that read rules straight from Unity ScriptableObjects and Godot resources
 

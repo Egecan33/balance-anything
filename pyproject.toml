@@ -26,6 +26,9 @@ Homepage = "https://github.com/Egecan33/balance-anything"
 ba = "balance_anything.cli:main"
 balance-anything = "balance_anything.cli:main"
 
+[project.entry-points.pytest11]
+"balance_anything.pytest_plugin" = "balance_anything.pytest_plugin"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
