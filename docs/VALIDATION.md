@@ -2,6 +2,13 @@
 
 What has been run, and what each run shows. Updated with each release.
 
+## Unreleased
+
+| Check | How | Result |
+| --- | --- | --- |
+| pytest plugin | `pytest -q` runs pytest inside the tests on the starter project with one band added for a metric that does not exist | five tests: `verify` and two bands pass, the first-player band fails with its measured value and interval, the missing metric fails by name; `-k` selects one band; a malformed `balance.json` is a collection error with the config message; without `--balance` nothing is collected; `--balance-strict` fails a band whose interval crosses its limit |
+| pytest plugin on the examples | `pytest --balance examples` | 18 tests pass (4 `verify`, 14 bands), the same verdicts as `ba check` |
+
 ## 0.1.0
 
 | Check | How | Result |
@@ -22,5 +29,6 @@ What has been run, and what each run shows. Updated with each release.
 - Three example games are original and were written for this repository, and the fourth is the public-domain dice game Pig; the tool has not yet been run against a commercial game's rules.
 - Skill personas are look-ahead depth plus an error rate over one heuristic. They rank players by reliability; they are not fitted to human play data.
 - The meta analysis covers two-player games with a pre-match choice.
+- The pytest plugin plays a project's matches once per pytest process; under `pytest-xdist` each worker that runs one of its bands plays them again.
 - `edge` verdicts depend on the number of matches; raise `games` in a scenario to settle one.
 - Win rates with draws use the Wilson interval on win-equivalents (a draw counts as half), which is approximate when draws are common.

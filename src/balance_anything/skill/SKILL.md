@@ -106,6 +106,8 @@ ba verify balance/ && ba check balance/
 
 `ba check` exits 1 when a band fails, so a change that breaks balance fails
 the build.
+If the project runs pytest, `pytest --balance balance/` runs the same checks
+as test cases, one per band.
 
 ## Reporting
 

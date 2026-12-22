@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- pytest plugin: `pytest --balance <dir>` collects each `balance.json` as a test file, with a `verify` test and one test per band. `--balance-strict` fails `edge` verdicts, `--balance-workers N` sets the worker processes. Inactive without `--balance`.
+
 ## 0.1.0 - 2026-12-12
 
 First release.

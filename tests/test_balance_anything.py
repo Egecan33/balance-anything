@@ -1,6 +1,7 @@
 import json
 import math
 import random
+import re
 import textwrap
 from pathlib import Path
 
@@ -15,6 +16,8 @@ from balance_anything.sim import Runner, load_game_class, play, run_chunk
 from balance_anything.stats import mean_ci, percentile, solve_zero_sum, wilson
 from balance_anything.tune import tune
 from balance_anything.verify import verify
+
+pytest_plugins = ["pytester"]
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ["ember-duel", "lantern-descent", "tin-legions", "pig"]
@@ -317,6 +320,47 @@ def test_skill_install(tmp_path, capsys):
     assert "ba verify" in (tmp_path / "AGENTS.md").read_text()
     main(["skill", "--install", str(tmp_path)])
     assert (tmp_path / "AGENTS.md").read_text().count("## Game balance") == 1
+
+
+# ---- pytest plugin ------------------------------------------------------------
+
+
+def run_plugin(pytester, *args):
+    return pytester.runpytest_inprocess("-p", "balance_anything.pytest_plugin", "-p", "no:cacheprovider", *args)
+
+
+def test_pytest_plugin_turns_bands_into_tests(project, pytester):
+    small(project, bands={**load(project)["bands"], "mirror.nothing.mean": [0, 1]})
+    out = run_plugin(pytester, "--balance", "--balance-workers", "1", "-v", str(project))
+    out.assert_outcomes(passed=3, failed=2)
+    text = out.stdout.str()
+    for name, verdict in [("verify", "PASSED"), ("mirror.seat0.win_rate", "FAILED"),
+                          ("skill.agent.expert.win_rate", "PASSED"), ("mirror.length.mean", "PASSED"),
+                          ("mirror.nothing.mean", "FAILED")]:
+        assert re.search(rf"balance.json::{re.escape(name)} {verdict}", text), name
+    assert "mirror.seat0.win_rate: fail, measured" in text and "95% interval" in text
+    assert "no such metric was produced" in text
+    out = run_plugin(pytester, "--balance", "--balance-workers", "1", str(project), "-k", "length")
+    out.assert_outcomes(passed=1, deselected=4)
+
+
+def test_pytest_plugin_is_off_by_default_and_explains_bad_files(project, pytester):
+    run_plugin(pytester, str(project)).assert_outcomes()
+    (project / "balance.json").write_text('{"bands": {"x": [1]}}')
+    out = run_plugin(pytester, "--balance", str(project))
+    out.assert_outcomes(errors=1)
+    assert "expected [low, high]" in out.stdout.str()
+
+
+def test_pytest_plugin_strict_counts_edge_as_failure(project, pytester):
+    cfg = small(project)
+    with Runner(1) as runner:
+        m = evaluate(cfg, runner)["metrics"]["mirror.length.mean"]
+    small(project, bands={"mirror.length.mean": [m["value"] - 1e-9, None]})
+    run_plugin(pytester, "--balance", "--balance-workers", "1", str(project)).assert_outcomes(passed=2)
+    out = run_plugin(pytester, "--balance", "--balance-strict", "--balance-workers", "1", str(project))
+    out.assert_outcomes(passed=1, failed=1)
+    assert "mirror.length.mean: edge" in out.stdout.str()
 
 
 # ---- the shipped examples ----------------------------------------------------
